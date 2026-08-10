@@ -1,0 +1,21 @@
+const express = require('express');
+const router = express.Router();
+const {
+  getCrops,
+  getCropById,
+  createCrop,
+  updateCrop,
+  deleteCrop,
+} = require('../controllers/cropController');
+const { protect } = require('../middlewares/authMiddleware');
+
+router.route('/')
+  .get(protect, getCrops)
+  .post(protect, createCrop);
+
+router.route('/:id')
+  .get(protect, getCropById)
+  .put(protect, updateCrop)
+  .delete(protect, deleteCrop);
+
+module.exports = router;
